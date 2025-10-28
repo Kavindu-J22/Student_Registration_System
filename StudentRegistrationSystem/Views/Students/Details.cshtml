@@ -1,0 +1,133 @@
+@model StudentRegistrationSystem.Models.Student
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="page-header">
+    <h1><i class="fas fa-user me-2"></i>Student Details</h1>
+    <p class="mb-0">View student information and enrolled subjects</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-id-card me-2"></i>Personal Information
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Student ID:</strong>
+                    <p class="text-muted">#@Model.StudentId</p>
+                </div>
+                <div class="mb-3">
+                    <strong>Full Name:</strong>
+                    <p class="text-muted">@Model.FirstName @Model.LastName</p>
+                </div>
+                <div class="mb-3">
+                    <strong>Email:</strong>
+                    <p class="text-muted">@Model.Email</p>
+                </div>
+                <div class="mb-3">
+                    <strong>Phone:</strong>
+                    <p class="text-muted">@Model.PhoneNumber</p>
+                </div>
+                <div class="mb-3">
+                    <strong>Date of Birth:</strong>
+                    <p class="text-muted">@Model.DateOfBirth.ToString("MMMM dd, yyyy")</p>
+                </div>
+                <div class="mb-3">
+                    <strong>Registration Date:</strong>
+                    <p class="text-muted">@Model.RegistrationDate.ToString("MMMM dd, yyyy")</p>
+                </div>
+                <div class="mb-3">
+                    <strong>Status:</strong>
+                    <p>
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inactive</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8 mb-4">
+        <div class="card mb-3">
+            <div class="card-header">
+                <i class="fas fa-map-marker-alt me-2"></i>Address Information
+            </div>
+            <div class="card-body">
+                <p class="mb-1"><strong>Address:</strong> @Model.Address</p>
+                <p class="mb-1"><strong>City:</strong> @(Model.City ?? "N/A")</p>
+                <p class="mb-1"><strong>Country:</strong> @(Model.Country ?? "N/A")</p>
+                <p class="mb-0"><strong>Postal Code:</strong> @(Model.PostalCode ?? "N/A")</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-book me-2"></i>Enrolled Subjects</span>
+                <a asp-action="EnrollSubjects" asp-route-id="@Model.StudentId" class="btn btn-sm btn-light">
+                    <i class="fas fa-plus me-1"></i>Enroll More
+                </a>
+            </div>
+            <div class="card-body">
+                @if (Model.StudentSubjects.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Subject Code</th>
+                                    <th>Subject Name</th>
+                                    <th>Credits</th>
+                                    <th>Enrollment Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var enrollment in Model.StudentSubjects)
+                                {
+                                    <tr>
+                                        <td><strong>@enrollment.Subject.SubjectCode</strong></td>
+                                        <td>@enrollment.Subject.SubjectName</td>
+                                        <td>@enrollment.Subject.Credits</td>
+                                        <td>@enrollment.EnrollmentDate.ToString("MMM dd, yyyy")</td>
+                                        <td><span class="badge bg-info">@enrollment.Status</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-3">
+                        <strong>Total Credits:</strong> @Model.StudentSubjects.Sum(ss => ss.Subject.Credits)
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted text-center py-4">
+                        <i class="fas fa-info-circle me-2"></i>No subjects enrolled yet.
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.StudentId" class="btn btn-warning">
+        <i class="fas fa-edit me-2"></i>Edit
+    </a>
+    <a asp-action="EnrollSubjects" asp-route-id="@Model.StudentId" class="btn btn-primary">
+        <i class="fas fa-book me-2"></i>Manage Subjects
+    </a>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back to List
+    </a>
+</div>
+

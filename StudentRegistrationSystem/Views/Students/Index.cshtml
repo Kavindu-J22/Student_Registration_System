@@ -1,0 +1,90 @@
+@model IEnumerable<StudentRegistrationSystem.Models.Student>
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1><i class="fas fa-user-graduate me-2"></i>Students</h1>
+            <p class="mb-0">Manage student registrations</p>
+        </div>
+        <a asp-action="Create" class="btn btn-light btn-lg">
+            <i class="fas fa-user-plus me-2"></i>Register New Student
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Registration Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><strong>#@item.StudentId</strong></td>
+                                <td>
+                                    <i class="fas fa-user me-2"></i>@item.FirstName @item.LastName
+                                </td>
+                                <td>
+                                    <i class="fas fa-envelope me-2"></i>@item.Email
+                                </td>
+                                <td>
+                                    <i class="fas fa-phone me-2"></i>@item.PhoneNumber
+                                </td>
+                                <td>@item.RegistrationDate.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="badge bg-success">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    }
+                                </td>
+                                <td class="action-buttons">
+                                    <a asp-action="Details" asp-route-id="@item.StudentId" class="btn btn-sm btn-info" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.StudentId" class="btn btn-sm btn-warning" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a asp-action="EnrollSubjects" asp-route-id="@item.StudentId" class="btn btn-sm btn-primary" title="Enroll Subjects">
+                                        <i class="fas fa-book"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.StudentId" class="btn btn-sm btn-danger" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-user-slash fa-3x text-muted mb-3"></i>
+                <h4 class="text-muted">No students registered yet</h4>
+                <p class="text-muted">Click the button above to register your first student.</p>
+            </div>
+        }
+    </div>
+</div>
+

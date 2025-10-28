@@ -1,0 +1,81 @@
+@model StudentRegistrationSystem.Models.Subject
+@{
+    ViewData["Title"] = "Create Subject";
+}
+
+<div class="page-header">
+    <h1><i class="fas fa-book-medical me-2"></i>Add New Subject</h1>
+    <p class="mb-0">Fill in the subject information below</p>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-edit me-2"></i>Subject Information
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="SubjectCode" class="form-label"></label>
+                            <input asp-for="SubjectCode" class="form-control" placeholder="e.g., CS101" />
+                            <span asp-validation-for="SubjectCode" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Credits" class="form-label"></label>
+                            <input asp-for="Credits" class="form-control" type="number" min="1" max="10" />
+                            <span asp-validation-for="Credits" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="SubjectName" class="form-label"></label>
+                        <input asp-for="SubjectName" class="form-control" placeholder="Enter subject name" />
+                        <span asp-validation-for="SubjectName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter subject description"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Department" class="form-label"></label>
+                            <input asp-for="Department" class="form-control" placeholder="e.g., Computer Science" />
+                            <span asp-validation-for="Department" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Instructor" class="form-label"></label>
+                            <input asp-for="Instructor" class="form-control" placeholder="e.g., Dr. Smith" />
+                            <span asp-validation-for="Instructor" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input asp-for="IsActive" class="form-check-input" checked />
+                        <label asp-for="IsActive" class="form-check-label"></label>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Create Subject
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
